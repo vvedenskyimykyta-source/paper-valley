@@ -1,0 +1,33 @@
+name: Check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  lock:
+    name: Try to break in
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - working-directory: supabase
+        env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: postgres }
+        run: |
+          psql -qAt -f test.sql | tee /tmp/lock.txt
+          grep -q '|ok' /tmp/lock.txt
+          ! grep -q '|FAIL' /tmp/lock.txt

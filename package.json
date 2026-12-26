@@ -1,0 +1,37 @@
+{
+  "name": "paper-valley",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shared year for two people: goals, tasks and money in one paper valley.",
+  "scripts": {
+    "dev": "next dev",
+    "demo": "node scripts/play.mjs",
+    "setup": "node scripts/setup.mjs",
+    "build": "next build",
+    "build:demo": "node scripts/demo.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/gloock": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "fflate": "^0.8.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "license": "MIT"
+}
