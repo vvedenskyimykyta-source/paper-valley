@@ -383,3 +383,4 @@ input[type=range]{appearance:none;width:100%;height:28px;background:linear-gradi
 @media (max-width:1000px){.demo i{display:none}}
 @media (max-width:760px){.demo{bottom:calc(76px + env(safe-area-inset-bottom));flex-wrap:wrap;width:calc(100vw - 20px);max-width:none;font-size:13.5px;padding:10px 14px}}
 @media (max-width:760px){.wk{flex-wrap:wrap;font-size:36px;row-gap:0}}
+@media (max-width:1000px){.trail:not(.now):not(:hover){display:none}}
